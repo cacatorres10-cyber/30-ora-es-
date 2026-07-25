@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<title>Pontos de Oxalá · 30 Orações Umbandistas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Karla:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-2:#F7F5F0;
+    --bg-3:#EFECE4;
+    --tinta:#211F2B;
+    --corpo:#4A4657;
+    --fraco:#8A8598;
+    --vela:#C7841E;
+    --vela-forte:#A8690F;
+    --linha:rgba(34,31,43,.10);
+    --linha-forte:rgba(34,31,43,.16);
+    --accent:var(--vela);
+    --serif:'Instrument Serif',Georgia,serif;
+    --sans:'Karla',system-ui,-apple-system,sans-serif;
+    --safe-b:env(safe-area-inset-bottom,0px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--tinta);font-family:var(--sans);font-weight:400;
+    -webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(199,132,30,.05),transparent 65%);
+  }
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--vela);outline-offset:2px;border-radius:4px}
+  ::selection{background:rgba(199,132,30,.2)}
+
+  /* ====================== LAYOUT ====================== */
+  .app{max-width:1160px;margin:0 auto;position:relative;z-index:1}
+  @media(min-width:900px){
+    .app{display:grid;grid-template-columns:320px 1fr;gap:0;min-height:100vh}
+  }
+
+  /* ====================== SIDEBAR / LISTA ====================== */
+  .side{
+    border-right:1px solid var(--linha);display:flex;flex-direction:column;
+  }
+  @media(min-width:900px){
+    .side{position:sticky;top:0;height:100vh;overflow:hidden}
+  }
+  .brand{padding:26px 22px 16px;border-bottom:1px solid var(--linha)}
+  .brand .eyebrow{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--vela);font-weight:600}
+  .brand h1{font-family:var(--serif);font-size:30px;line-height:1.05;font-weight:400;margin-top:6px}
+  .brand h1 em{color:var(--vela);font-style:italic}
+  .brand .sub{font-size:12.5px;color:var(--fraco);margin-top:8px}
+
+  .busca{padding:14px 18px 8px}
+  .busca input{
+    width:100%;background:var(--bg-2);border:1px solid var(--linha);color:var(--tinta);
+    font-family:var(--sans);font-size:15px;padding:13px 16px;border-radius:12px;outline:none;
+    transition:border-color .2s,background .2s;
+  }
+  .busca input:focus{border-color:var(--vela);background:var(--bg)}
+  .busca input::placeholder{color:var(--fraco)}
+
+  .lista{flex:1;overflow-y:auto;padding:2px 12px calc(28px + var(--safe-b));-webkit-overflow-scrolling:touch}
+  .lista::-webkit-scrollbar{width:7px}
+  .lista::-webkit-scrollbar-thumb{background:var(--bg-3);border-radius:4px}
+
+  .bloco-tit{
+    display:flex;align-items:baseline;gap:8px;padding:20px 12px 8px;font-size:10px;
+    letter-spacing:.2em;text-transform:uppercase;color:var(--fraco);font-weight:600;
+  }
+  .bloco-tit b{font-family:var(--serif);font-size:14px;letter-spacing:0;color:var(--vela);text-transform:none;font-weight:400}
+
+  .item{
+    display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:none;
+    cursor:pointer;color:var(--tinta);font-family:var(--sans);font-size:15px;font-weight:400;
+    padding:13px 12px;border-radius:11px;transition:background .15s;border-left:3px solid transparent;
+    min-height:48px;
+  }
+  .item:active{background:var(--bg-2)}
+  @media(hover:hover){.item:hover{background:var(--bg-2)}}
+  .item.on{background:var(--bg-3);border-left-color:var(--pt,var(--vela));font-weight:600}
+  .item .n{font-size:11px;color:var(--fraco);min-width:20px;font-variant-numeric:tabular-nums}
+  .item .pt{width:9px;height:9px;border-radius:50%;background:var(--pt,var(--vela));flex-shrink:0}
+  .item .txt{flex:1;line-height:1.25}
+  .item .txt small{display:block;font-size:11.5px;color:var(--fraco);font-weight:400;margin-top:1px}
+  .item .lida{font-size:13px;color:var(--vela);opacity:0;transition:opacity .2s}
+  .item.marcada .lida{opacity:1}
+
+  /* ====================== PALCO ====================== */
+  .palco{min-height:100vh;position:relative}
+  @media(min-width:900px){.palco{overflow-y:auto}}
+
+  /* ---- CAPA ---- */
+  .capa{padding:44px 22px 120px;max-width:760px}
+  @media(min-width:900px){.capa{padding:72px 6vw 80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center}}
+  .capa .selo{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--vela);font-weight:600;margin-bottom:18px}
+  .capa h2{font-family:var(--serif);font-size:clamp(34px,8vw,60px);line-height:1.04;font-weight:400;letter-spacing:-.01em}
+  .capa h2 em{font-style:italic;color:var(--vela)}
+  .capa .intro{margin-top:20px;font-size:16px;line-height:1.7;color:var(--corpo);max-width:54ch}
+  .capa .caminhos{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+  .caminho{border:1px solid var(--linha);border-radius:14px;padding:16px 18px;background:var(--bg-2);flex:1;min-width:150px}
+  .caminho .k{font-family:var(--serif);font-size:30px;color:var(--vela);line-height:1}
+  .caminho .v{font-size:12.5px;color:var(--fraco);margin-top:6px;line-height:1.45}
+  .capa .cta-inicio{
+    margin-top:34px;display:inline-flex;align-items:center;gap:10px;background:var(--vela);
+    color:#fff;border:none;font-family:var(--sans);font-weight:700;font-size:16px;
+    padding:16px 26px;border-radius:100px;cursor:pointer;box-shadow:0 10px 30px rgba(199,132,30,.28);
+    transition:transform .15s,box-shadow .15s;
+  }
+  .capa .cta-inicio:active{transform:scale(.97)}
+  @media(hover:hover){.capa .cta-inicio:hover{box-shadow:0 14px 38px rgba(199,132,30,.4)}}
+  .capa .aviso{
+    margin-top:44px;padding-top:22px;border-top:1px solid var(--linha);
+    font-size:12.5px;color:var(--fraco);line-height:1.7;
+  }
+
+  /* ---- ORAÇÃO ---- */
+  .oracao{padding:24px 20px 130px;max-width:720px}
+  @media(min-width:900px){.oracao{padding:52px 6vw 90px}}
+
+  .voltar{
+    display:none;align-items:center;gap:7px;background:var(--bg-2);border:1px solid var(--linha);
+    color:var(--corpo);font-family:var(--sans);font-size:14px;font-weight:600;padding:9px 15px;
+    border-radius:100px;cursor:pointer;margin-bottom:20px;
+  }
+  @media(max-width:899px){.voltar{display:inline-flex}}
+
+  .topo{display:flex;align-items:flex-start;gap:18px;margin-bottom:6px}
+  .emblema{
+    width:66px;height:66px;flex-shrink:0;border:1px solid var(--linha-forte);border-radius:50%;
+    display:grid;place-items:center;background:var(--bg-2);
+  }
+  .emblema svg{width:34px;height:34px;stroke:var(--accent);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+  .cab{flex:1;min-width:0}
+  .cab .num{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--fraco);font-weight:600}
+  .cab h3{font-family:var(--serif);font-size:clamp(28px,7vw,42px);font-weight:400;line-height:1.08;margin-top:6px}
+  .cab .sub{font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.5vw,20px);color:var(--accent);margin-top:4px;line-height:1.2}
+
+  .saud-box{
+    margin:24px 0 26px;background:var(--bg-2);border:1px solid var(--linha);border-radius:16px;
+    padding:18px 20px;display:flex;gap:16px;align-items:center;
+  }
+  .saud-box .grito{font-family:var(--serif);font-style:italic;font-size:clamp(22px,6vw,28px);color:var(--accent);line-height:1;white-space:nowrap}
+  .saud-box .sig{font-size:13.5px;color:var(--corpo);line-height:1.5;border-left:1px solid var(--linha-forte);padding-left:16px}
+  .saud-box .sig b{color:var(--fraco);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.1em;display:block;margin-bottom:3px}
+
+  .simbolo{
+    margin:0 0 26px;display:flex;gap:18px;align-items:center;
+    border:1px solid var(--linha);border-radius:16px;padding:18px 20px;
+    background:linear-gradient(135deg,var(--bg-2),var(--bg));
+  }
+  .simbolo-icone{
+    width:64px;height:64px;flex-shrink:0;border-radius:14px;background:var(--bg);
+    border:1px solid var(--linha-forte);display:grid;place-items:center;
+  }
+  .simbolo-icone svg{width:38px;height:38px;stroke:var(--accent);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .simbolo-txt{font-size:13.5px;color:var(--corpo);line-height:1.55}
+  .simbolo-txt b{color:var(--fraco);font-weight:600;text-transform:uppercase;font-size:10px;letter-spacing:.1em;display:block;margin-bottom:4px}
+  .simbolo-txt b+*, .simbolo-txt :is(b){}
+  body.vela .simbolo{opacity:.16;transition:opacity .7s}
+
+  .fichas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+  .ficha{border:1px solid var(--linha);border-radius:100px;padding:7px 14px;font-size:12.5px;color:var(--corpo);background:var(--bg)}
+  .ficha b{color:var(--fraco);font-weight:600;text-transform:uppercase;font-size:9.5px;letter-spacing:.08em;margin-right:6px}
+
+  .paraque{border-left:3px solid var(--accent);padding:3px 0 3px 18px;margin-bottom:32px;font-size:15.5px;line-height:1.65;color:var(--corpo)}
+  .paraque b{color:var(--tinta);font-weight:600}
+
+  .prece{
+    background:linear-gradient(180deg,var(--bg-2),rgba(255,255,255,.5));
+    border:1px solid var(--linha);border-radius:20px;padding:32px 26px;position:relative;
+  }
+  @media(min-width:900px){.prece{padding:38px 36px}}
+  .prece .marca{position:absolute;top:-1px;left:32px;right:32px;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55;border-radius:2px}
+  .etapa{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--fraco);font-weight:600;margin-bottom:9px;display:block}
+  .verso{font-family:var(--serif);font-size:clamp(19px,5vw,22px);line-height:1.6;color:var(--tinta);margin-bottom:26px;white-space:pre-line}
+  .verso:last-child{margin-bottom:0}
+  .verso.saud{color:var(--accent);font-style:italic;font-size:clamp(20px,5.5vw,24px)}
+
+  .firmar{margin-top:26px;border:1px dashed var(--linha-forte);border-radius:16px;padding:22px}
+  .firmar h4{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:11px}
+  .firmar p{font-size:14.5px;line-height:1.7;color:var(--corpo)}
+  .firmar .fonte{margin-top:13px;font-size:12.5px;color:var(--fraco);font-style:italic;line-height:1.55}
+
+  /* ---- AÇÕES ---- */
+  .acoes{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;position:relative;z-index:30}
+  .btn{
+    border:1px solid var(--linha-forte);background:var(--bg);color:var(--tinta);font-family:var(--sans);
+    font-size:14.5px;font-weight:600;padding:13px 18px;border-radius:12px;cursor:pointer;
+    transition:all .16s;display:inline-flex;align-items:center;gap:8px;min-height:48px;
+  }
+  .btn:active{transform:scale(.97)}
+  @media(hover:hover){.btn:hover{border-color:var(--vela);background:var(--bg-2)}}
+  .btn.ativo{background:var(--vela);color:#fff;border-color:var(--vela)}
+  .btn.prox{margin-left:auto;background:var(--tinta);color:#fff;border-color:var(--tinta)}
+  @media(hover:hover){.btn.prox:hover{background:#000;border-color:#000}}
+  @media(max-width:520px){
+    .acoes{flex-direction:column}
+    .btn{width:100%;justify-content:center}
+    .btn.prox{margin-left:0}
+  }
+
+  .rodape{margin-top:48px;padding-top:22px;border-top:1px solid var(--linha);font-size:12px;line-height:1.75;color:var(--fraco)}
+
+  /* ====================== MODO VELA ====================== */
+  .vela-fundo{
+    position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;
+    background:radial-gradient(ellipse 62% 52% at 50% 44%,rgba(40,32,20,.08),rgba(22,18,30,.6) 88%);
+    transition:opacity .7s ease;
+  }
+  body.vela .vela-fundo{opacity:1}
+  body.vela .side{opacity:.2;pointer-events:none}
+  body.vela .fichas,body.vela .paraque,body.vela .firmar,body.vela .rodape,body.vela .emblema,body.vela .saud-box{opacity:.16}
+  body.vela .prece{
+    position:relative;z-index:30;background:linear-gradient(180deg,#FFFDF8,#FFFBF1);
+    border-color:rgba(199,132,30,.45);
+    box-shadow:0 0 0 1px rgba(199,132,30,.14),0 30px 80px rgba(199,132,30,.22),0 10px 40px rgba(0,0,0,.12);
+    animation:tremula 5s ease-in-out infinite;
+  }
+  body.vela .prece .verso{color:#2A2620}
+  @keyframes tremula{
+    0%,100%{box-shadow:0 0 0 1px rgba(199,132,30,.14),0 30px 80px rgba(199,132,30,.20),0 10px 40px rgba(0,0,0,.12)}
+    50%{box-shadow:0 0 0 1px rgba(199,132,30,.22),0 34px 96px rgba(199,132,30,.3),0 12px 44px rgba(0,0,0,.14)}
+  }
+  .side,.fichas,.paraque,.firmar,.rodape,.emblema,.saud-box,.prece{transition:opacity .7s,box-shadow .7s,border-color .7s}
+
+  /* ====================== NAV MOBILE ====================== */
+  /* No celular: lista e leitura são telas separadas (padrão app) */
+  @media(max-width:899px){
+    .app{display:block}
+    .side{
+      border-right:none;position:fixed;inset:0;z-index:10;background:var(--bg);
+      transform:translateX(0);transition:transform .28s cubic-bezier(.4,0,.2,1);
+    }
+    body.lendo .side{transform:translateX(-100%)}
+    .palco{
+      position:relative;z-index:15;background:var(--bg);min-height:100vh;
+      transform:translateX(100%);transition:transform .28s cubic-bezier(.4,0,.2,1);
+    }
+    body.lendo .palco{transform:translateX(0)}
+    body:not(.lendo) .palco{pointer-events:none}
+  }
+  @media(min-width:900px){
+    .voltar{display:none!important}
+  }
+
+  /* barra inferior fixa (mobile) com ações rápidas */
+  .barra{
+    display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;
+    padding:12px 16px calc(12px + var(--safe-b));
+    background:linear-gradient(180deg,rgba(255,255,255,0),var(--bg) 34%);
+  }
+  body.lendo .barra{display:flex;gap:10px}
+  @media(min-width:900px){.barra{display:none!important}}
+  .barra .btn{flex:1;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.1)}
+
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="side" id="side">
+    <div class="brand">
+      <div class="eyebrow">Guia devocional</div>
+      <h1>Pontos de <em>Oxalá</em></h1>
+      <div class="sub">30 orações umbandistas · uma para cada momento</div>
+    </div>
+    <div class="busca">
+      <input type="search" id="busca" placeholder="Buscar Orixá, guia ou pedido…" aria-label="Buscar">
+    </div>
+    <nav class="lista" id="lista"></nav>
+  </aside>
+
+  <main class="palco" id="palco"></main>
+</div>
+
+<div class="vela-fundo" id="velaFundo"></div>
+
+<div class="barra" id="barra">
+  <button class="btn" id="bVela">🕯️ Modo vela</button>
+  <button class="btn prox" id="bProx">Próxima →</button>
+</div>
+
+<script>
+/* ============ EMBLEMAS ============ */
+/* Símbolos-base (ferramentas sagradas) de cada Orixá e linha.
+   Desenhados a partir das ferramentas descritas por escolas de Umbanda
+   e casas de santo: Opaxorô, Ofá, Oxê, Abebé, Eruexim, Xaxará, Ibiri etc. */
+const E={
+/* OPAXORÔ de Oxalá — cajado com pratos/círculos, encimado pela pomba */
+opaxoro:'<path d="M17 6v25"/><circle cx="17" cy="6" r="2.4"/><ellipse cx="17" cy="12" rx="6.5" ry="1.8"/><ellipse cx="17" cy="17" rx="5" ry="1.5"/><ellipse cx="17" cy="22" rx="3.6" ry="1.3"/>',
+/* ESPADA de Ogum */
+espada:'<path d="M17 3v21"/><path d="M13 8l4-5 4 5"/><path d="M11 24h12"/><path d="M17 24v7"/><path d="M14 31h6"/>',
+/* OFÁ de Oxóssi — arco e flecha */
+ofa:'<path d="M8 4C15 11 15 23 8 30"/><path d="M8 4c-1.2 0-2 0.8-2 2M8 30c-1.2 0-2-0.8-2-2"/><path d="M6 17h22"/><path d="M23 12l6 5-6 5"/>',
+/* OXÊ de Xangô — machado de dupla lâmina */
+oxe:'<path d="M17 12v19"/><path d="M17 12c-4-6-9-6-11-3 3 1 4 3 4 5-2 0-4 1-4 4 4 1 8-1 11-4"/><path d="M17 12c4-6 9-6 11-3-3 1-4 3-4 5 2 0 4 1 4 4-4 1-8-1-11-4"/>',
+/* ABEBÉ prateado de Iemanjá — leque/espelho circular com cabo, peixe no centro */
+abebe_prata:'<circle cx="17" cy="13" r="9"/><path d="M17 22v9"/><path d="M13 31h8"/><path d="M13 13c2-2 3-2 4 0s2 2 4 0"/><path d="M17 9v8"/>',
+/* ABEBÉ dourado de Oxum — espelho circular, coração no centro */
+abebe_ouro:'<circle cx="17" cy="13" r="9"/><path d="M17 22v9"/><path d="M13 31h8"/><path d="M17 17c-3-2.2-4.5-3.8-4.5-5.5A2.2 2.2 0 0117 10a2.2 2.2 0 014.5 1.5C21.5 13.2 20 14.8 17 17z"/>',
+/* ESPADA + ERUEXIM de Iansã (raio ao alto) */
+eruexim:'<path d="M19 3l-4 8h5l-4 9"/><path d="M9 17v14"/><path d="M9 17c-2 0-3 1-3 2M9 17c2 0 3 1 3 2"/><path d="M6 31c1-3 2-4 3-4s2 1 3 4"/>',
+/* XAXARÁ de Obaluaiê — feixe de palha com búzios */
+xaxara:'<path d="M17 15v16"/><path d="M17 15c-4-2-7-6-7-11M17 15c4-2 7-6 7-11M17 15c-2-2-3-6-3-11M17 15c2-2 3-6 3-11M17 15V4"/><circle cx="14" cy="31" r="1"/><circle cx="20" cy="31" r="1"/>',
+/* IBIRI de Nanã — cetro curvo de palha */
+ibiri:'<path d="M14 31V14c0-6 3-10 8-10 4 0 5 3 3 5-2 1.5-4 1-5-1"/><path d="M11 31h6"/><circle cx="14" cy="20" r="1"/><circle cx="14" cy="25" r="1"/>',
+/* SERPENTE de Oxumaré + arco-íris */
+serpente:'<path d="M6 8c8 0 8 6 0 6M6 14c8 0 8 6 0 6M6 20c10 0 12 8 20 8"/><path d="M26 26a2 2 0 100-4 2 2 0 000 4"/><circle cx="27" cy="24" r="0.6" fill="currentColor" stroke="none"/>',
+/* IBEJIS — bonecos gêmeos */
+duplo:'<circle cx="12" cy="10" r="4"/><circle cx="22" cy="10" r="4"/><path d="M8 31V18a4 4 0 018 0v13"/><path d="M18 31V18a4 4 0 018 0v13"/>',
+/* TRIDENTE de Exu */
+tridente:'<path d="M17 12v19"/><path d="M8 10v6"/><path d="M26 10v6"/><path d="M8 16c0 6 4 8 9 8s9-2 9-8"/><path d="M14 31h6"/>',
+/* Linhas de guias — símbolos simples e respeitosos */
+pena:'<path d="M27 5C14 7 7 16 7 29"/><path d="M27 5c2 11-5 20-14 22"/><path d="M18 11l-4 9"/><path d="M22.5 16l-5.5 5.5"/>',
+cachimbo:'<path d="M5 16h16v5.5a5.5 5.5 0 01-5.5 5.5h-5A5.5 5.5 0 015 21.5z"/><path d="M21 16h5.5a3.5 3.5 0 003.5-3.5"/><path d="M9 11c1-2.5 2.5-2.5 3.5 0"/>',
+pirulito:'<circle cx="17" cy="12" r="8"/><path d="M17 20v12"/><path d="M12.5 12a4.5 4.5 0 019 0"/>',
+chapeu:'<path d="M3 23h28"/><path d="M10 23V12.5a7 7 0 0114 0V23"/><path d="M10 17h14"/>',
+chama:'<path d="M17 31c5.5 0 9-3.5 9-8 0-7-9-10-5.5-17-5.5 2.7-8 7.2-8 11.7 0 2.7 1.8 3.6 1.8 5.4 0-3.6-2.7-2.7-4.5.9-.9 1.8-1.8 3.6-1.8 5.4 0 4.5 3.5 7.2 9 7.2z"/>',
+ancora:'<circle cx="17" cy="6" r="2.6"/><path d="M17 8.6V31"/><path d="M10 15h14"/><path d="M5 22c0 6.5 5.5 8.5 12 8.5s12-2 12-8.5"/>',
+roda:'<circle cx="17" cy="17" r="12"/><circle cx="17" cy="17" r="3.5"/><path d="M17 5v6.5"/><path d="M17 22.5V29"/><path d="M5 17h6.5"/><path d="M22.5 17H29"/><path d="M8.7 8.7l4.6 4.6"/><path d="M25.3 25.3l-4.6-4.6"/>',
+/* Finalidades — ícones temáticos */
+estrela:'<path d="M17 3l3.7 10.2H31l-8.4 6.4 3 11.4-8.6-6.7-8.6 6.7 3-11.4L3 13.2h10.3z"/>',
+porta:'<path d="M9 31V6h16v25"/><path d="M5 31h24"/><circle cx="21" cy="19" r="1.5"/>',
+moeda:'<circle cx="17" cy="17" r="11"/><path d="M17 9v16"/><path d="M13.5 13h6a2.7 2.7 0 010 5.4h-6"/>',
+coracao:'<path d="M17 29C9 22.5 4.5 18 4.5 13.5A6.3 6.3 0 0117 10.8 6.3 6.3 0 0129.5 13.5C29.5 18 25 22.5 17 29z"/>',
+folha:'<path d="M7 29C7 16 16 7 29 7c0 13-9 22-22 22z"/><path d="M7 29L22 14"/>',
+balanca:'<path d="M17 5v25"/><path d="M7 30h20"/><path d="M5 13h24"/><path d="M10 13l-5 8h10z"/><path d="M24 13l-5 8h10z"/>',
+agua:'<path d="M17 4c0 0 10 11 10 17a10 10 0 01-20 0c0-6 10-17 10-17z"/><path d="M11.5 21c1 3.6 3.6 5.4 5.5 5.4"/>',
+maos:'<path d="M11 31V17c0-2.7 2.7-2.7 2.7 0v-5.4c0-2.7 2.7-2.7 2.7 0v5.4c0-2.7 2.7-2.7 2.7 0v-3.6c0-2.7 2.7-2.7 2.7 0V26c0 3.6-2.7 5.4-6.3 5.4z"/>',
+lua:'<path d="M23 4a12 12 0 100 24A14 14 0 0123 4z"/><circle cx="26" cy="10" r="1.3"/>',
+sino:'<path d="M17 4a8 8 0 018 8c0 8 3 10 3 10H6s3-2 3-10a8 8 0 018-8z"/><path d="M14 26a3 3 0 006 0"/><circle cx="17" cy="3.5" r="1.4"/>'
+};
+
+/* ============ AS 30 ORAÇÕES ============
+   Cada saudação traz o SIGNIFICADO (fundamento tradicional confirmado
+   por casas de Umbanda). As preces são originais, na estrutura ritual. */
+const D=[
+/* ---------- BLOCO 1 · ORIXÁS ---------- */
+{b:1,n:'Oxalá',s:'O Pai de toda a criação',c:'#9A8F6B',e:'opaxoro',
+ g:'Epa Babá!',gs:'"Obrigado, Pai" — reverência ao maior dos Orixás, sincretizado com Jesus Cristo. Saúda-se com as mãos espalmadas para o alto.',
+ sim:"O <b>Opaxorô</b>: cajado metálico com pratos ou círculos, encimado pela pomba. Simboliza a criação do mundo, a ligação entre o céu e a terra e a sabedoria dos anciãos.",
+ f:[['Dia','Sexta-feira'],['Cor','Branco'],['Regência','Paz e fé'],['Sincretismo','Jesus Cristo']],
+ p:'Reze a Oxalá quando precisar de <b>paz interior, clareza e fé</b> para recomeçar. É o primeiro a ser saudado em qualquer trabalho, o Pai que rege todas as cabeças.',
+ t:[['Saudação','Epa Babá, meu Pai Oxalá,\nSenhor da paz e da criação.\nÀs vossas mãos eu entrego este dia.'],
+    ['Gratidão','Agradeço a luz da manhã,\no ar que respiro\ne a vida que me foi confiada.'],
+    ['Pedido','Cobri-me com o vosso manto branco.\nAcalmai o que em mim se agita,\nclareai o que em mim se confunde\ne firmai os meus passos no caminho do bem.'],
+    ['Firmeza','Na vossa paz eu descanso.\nEpa Babá, meu Pai. Axé.']],
+ fi:'Acenda uma vela branca em lugar alto e limpo, com um copo de água ao lado. Prefira a sexta-feira, vestindo branco se puder.'},
+
+{b:1,n:'Ogum',s:'O guerreiro dos caminhos',c:'#B23A3A',e:'espada',
+ g:'Ogunhê!',gs:'Também "Patakori Ogum" — "o cortador de cabeças/obstáculos". Saúda-se com os braços cruzados à frente do peito.',
+ sim:"A <b>Espada</b> (e as ferramentas de ferro: bigorna, faca, enxada). Símbolo da força que corta demandas, abre caminhos e faz cumprir a lei.",
+ f:[['Dia','Terça-feira'],['Cor','Vermelho'],['Regência','Caminhos e coragem'],['Sincretismo','São Jorge']],
+ p:'Reze a Ogum para <b>abrir caminhos no trabalho, vencer demandas e ter coragem</b> diante das lutas. Ele vai à frente, cortando com sua espada o que trava a estrada.',
+ t:[['Saudação','Ogunhê, meu Pai Ogum,\nguerreiro vencedor de demandas,\nsenhor das estradas e do ferro.'],
+    ['Gratidão','Agradeço a força que já me destes\npara chegar até aqui de pé.'],
+    ['Pedido','Ide à minha frente, meu Pai.\nCortai com vossa espada o que me trava,\nafastai a inveja e a falsidade\ne dai-me coragem para não recuar.'],
+    ['Firmeza','Onde Ogum vai à frente, não ando só.\nOgunhê, meu Pai. Axé.']],
+ fi:'Vela vermelha na terça-feira, junto à porta de entrada ou em terreno aberto. A tradicional Oração de São Jorge, de domínio público, costuma acompanhar pelo sincretismo.',
+ fo:'A oração popular de São Jorge é de tradição secular e pode ser rezada livremente junto a esta.'},
+
+{b:1,n:'Oxóssi',s:'O caçador do conhecimento',c:'#2E9558',e:'ofa',
+ g:'Okê Arô!',gs:'"Dê seu brado, Majestade!" — chamado ao caçador de uma flecha só. Punhos cruzados com os indicadores estendidos, como uma flecha.',
+ sim:"O <b>Ofá</b>: arco e flecha (com o Damatá). Representa a caça certeira, a fartura e o domínio do conhecimento e da inteligência.",
+ f:[['Dia','Quinta-feira'],['Cor','Verde'],['Regência','Fartura e saber'],['Sincretismo','São Sebastião']],
+ p:'Reze a Oxóssi por <b>estudos, sustento, trabalho digno e fartura na mesa</b>. Ele é o arqueiro certeiro que ensina a buscar o conhecimento e a nunca errar o alvo.',
+ t:[['Saudação','Okê Arô, meu Pai Oxóssi,\ncaçador de uma flecha só,\nsenhor das matas e do saber.'],
+    ['Gratidão','Agradeço o alimento que não me faltou\ne o aprendizado que a vida me trouxe.'],
+    ['Pedido','Apontai vossa flecha ao meu sustento.\nDai-me pontaria nas escolhas,\npaciência para aprender\ne fartura honesta na minha casa.'],
+    ['Firmeza','Que eu caminhe na mata sem me perder.\nOkê Arô. Axé.']],
+ fi:'Vela verde na quinta-feira, com frutas da estação sobre um pano verde. Se puder, faça a prece diante de uma árvore.'},
+
+{b:1,n:'Xangô',s:'O rei da justiça',c:'#9C5222',e:'oxe',
+ g:'Kaô Kabecilê!',gs:'"Permita-me vê-lo, Majestade!" — saudação ao Rei de Oyó, dono do trovão e da justiça. Faz-se um gesto de reverência ao alto.',
+ sim:"O <b>Oxê</b>: machado de dupla lâmina. Símbolo da justiça, da autoridade e do equilíbrio, que corta para os dois lados por igual.",
+ f:[['Dia','Quarta-feira'],['Cor','Marrom'],['Regência','Justiça e verdade'],['Sincretismo','São Jerônimo']],
+ p:'Reze a Xangô em <b>causas judiciais, concursos e situações injustas</b>. Ele é o juiz supremo, cuja balança ninguém desequilibra, e que traz a verdade à luz no tempo certo.',
+ t:[['Saudação','Kaô Kabecilê, meu Pai Xangô,\nrei de Oyó, senhor da pedreira,\ndono do machado que não erra o corte.'],
+    ['Gratidão','Agradeço as vezes em que a verdade\nveio a mim sem que eu precisasse forçar.'],
+    ['Pedido','Pesai na vossa balança a minha causa.\nSe estou certo, dai-me a razão;\nse estou errado, dai-me humildade para ver.\nQue a justiça me alcance no tempo certo.'],
+    ['Firmeza','Confio no julgamento de quem tudo vê.\nKaô Kabecilê. Axé.']],
+ fi:'Vela marrom na quarta-feira, sobre uma pedra ou perto dela. Reze com calma: Xangô responde ao equilíbrio, não à pressa.'},
+
+{b:1,n:'Iemanjá',s:'A mãe de todas as cabeças',c:'#3C7FCB',e:'abebe_prata',
+ g:'Odoyá!',gs:'"Salve a mãe das águas!" (de Odò-Ìyá, mãe dos rios). As mãos se juntam à frente do peito, a pequena distância do corpo.',
+ sim:"O <b>Abebé prateado</b>: leque circular com espelho, muitas vezes com um peixe no centro. Símbolo da maternidade, do acolhimento e das águas do mar.",
+ f:[['Dia','Sábado'],['Cor','Azul e branco'],['Regência','Acolhimento'],['Sincretismo','N. Sra. dos Navegantes']],
+ p:'Reze a Iemanjá por <b>proteção da família, cura das mágoas e equilíbrio das emoções</b>. Ela é a mãe que embala, acolhe e não abandona nenhum de seus filhos.',
+ t:[['Saudação','Odoyá, minha Mãe Iemanjá,\nrainha do mar, senhora das águas salgadas,\nmãe que embala e não abandona.'],
+    ['Gratidão','Agradeço o colo que recebi\nnas horas em que pensei que não aguentaria.'],
+    ['Pedido','Lavai em vossas ondas a minha tristeza.\nProtegei quem eu amo,\nlevai para o fundo do mar o que me faz mal\ne devolvei-me a calma de quem se sabe cuidado.'],
+    ['Firmeza','Sou filho das vossas águas.\nOdoyá, minha Mãe. Axé.']],
+ fi:'Vela azul-clara ou branca no sábado, com flores brancas. Na praia, entregue às ondas apenas o que a natureza recebe: flores e água. Nada de plástico, vidro ou isopor.'},
+
+{b:1,n:'Oxum',s:'Senhora das águas doces',c:'#C08A1E',e:'abebe_ouro',
+ g:'Ora yê yê ô!',gs:'"Salve a mãezinha doce, muito doce!" — louvor à dona do ouro e da cachoeira. Uma das mãos gira apontada para o alto.',
+ sim:"O <b>Abebé dourado</b>: espelho circular, com um coração no centro. Símbolo da beleza, do amor, da riqueza e da doçura das águas doces.",
+ f:[['Dia','Sábado'],['Cor','Amarelo e dourado'],['Regência','Amor e prosperidade'],['Sincretismo','N. Sra. Aparecida']],
+ p:'Reze a Oxum por <b>amor próprio, harmonia, fertilidade e prosperidade suave</b>. Ela é a doçura que a força não vence, e ensina a amar a si antes de amar o outro.',
+ t:[['Saudação','Ora yê yê ô, minha Mãe Oxum,\nsenhora do ouro e da cachoeira,\ndona da doçura que a força não vence.'],
+    ['Gratidão','Agradeço a beleza que existe na minha vida\ne que às vezes eu esqueço de enxergar.'],
+    ['Pedido','Adoçai o meu coração, minha Mãe.\nTirai de mim a dureza e o ressentimento,\ntrazei harmonia à minha casa\ne ensinai-me a me amar como sou.'],
+    ['Firmeza','Que a água doce corra e leve o que endureceu.\nOra yê yê ô. Axé.']],
+ fi:'Vela amarela ou dourada no sábado, com um pouco de mel e flores amarelas. Em cachoeira, deixe apenas flores. Diante do espelho, repita a prece olhando nos próprios olhos.'},
+
+{b:1,n:'Iansã',s:'Senhora dos ventos',c:'#BC466E',e:'eruexim',
+ g:'Eparrei!',gs:'"Salve o raio, Iansã!" — brado à dona dos ventos e tempestades. As mãos oscilam com energia, apontadas para o alto.',
+ sim:"A <b>Espada</b> e o <b>Eruexim</b> (feixe de crina de cavalo). A espada corta demandas; o eruexim afasta as energias e guia os espíritos, como o vento que transforma.",
+ f:[['Dia','Quarta-feira'],['Cor','Vermelho e coral'],['Regência','Coragem e mudança'],['Sincretismo','Santa Bárbara']],
+ p:'Reze a Iansã para <b>ter coragem de mudar, romper o que está parado e vencer o medo</b>. Onde ela passa com seu vento, nada fica como estava.',
+ t:[['Saudação','Eparrei, minha Mãe Iansã,\nsenhora dos ventos e das tempestades,\nrainha que enfrenta o que ninguém enfrenta.'],
+    ['Gratidão','Agradeço a coragem que encontrei em mim\nquando achei que não teria nenhuma.'],
+    ['Pedido','Soprai, minha Mãe, sobre a minha vida.\nLevai com vosso vento o que já não serve,\nqueimai com vosso raio o medo que me paralisa\ne dai-me ousadia para o passo que preciso dar.'],
+    ['Firmeza','Onde passa Oyá, nada fica como estava.\nEparrei. Axé.']],
+ fi:'Vela vermelha ou coral na quarta-feira, com a janela aberta. Deixe o ar circular pela casa enquanto reza.'},
+
+{b:1,n:'Obaluaiê',s:'Senhor da cura e da terra',c:'#6F6484',e:'xaxara',
+ g:'Atotô!',gs:'"Peço quietude, meu Pai!" — pede-se silêncio diante do médico dos pobres. Com a mão direita, faz-se uma cruz no chão.',
+ sim:"O <b>Xaxará</b> (ou Ileô): feixe de nervuras de palmeira com búzios. Serve para afastar as energias negativas e as doenças, e simboliza a cura e a ancestralidade.",
+ f:[['Dia','Segunda-feira'],['Cor','Preto e branco'],['Regência','Saúde e cura'],['Sincretismo','São Lázaro']],
+ p:'Reze a Obaluaiê e Omulu por <b>saúde do corpo, recuperação e força para aguentar a dor</b>. Ele é o médico dos pobres, que cobre o sofrimento com respeito e silêncio.',
+ t:[['Saudação','Atotô, meu Pai Obaluaiê,\nsenhor da terra e da cura,\nmédico dos pobres que cobre a dor com respeito.'],
+    ['Gratidão','Agradeço a saúde que ainda tenho\ne a força de continuar mesmo quando dói.'],
+    ['Pedido','Ponde vossa mão sobre mim, meu Pai.\nAliviai o que arde, curai o que pode ser curado\ne dai-me paciência para o que precisa de tempo.\nEstendo este pedido a todos os enfermos.'],
+    ['Firmeza','Em silêncio e em respeito, eu confio.\nAtotô, meu Pai. Axé.']],
+ fi:'Vela branca ou roxa na segunda-feira, em local reservado. Ofereça pipoca estourada sem sal e sem óleo. Reze em voz baixa: Atotô é silêncio e reverência.',
+ fo:'Esta oração é devocional e não substitui tratamento médico. Procure sempre um profissional de saúde.'},
+
+{b:1,n:'Nanã',s:'A avó ancestral',c:'#7E5FA0',e:'ibiri',
+ g:'Saluba Nanã!',gs:'"Salve a senhora das águas pantaneiras!" — reverência à mais velha entre os Orixás, mãe da lama que gera a vida.',
+ sim:"O <b>Ibiri</b>: cetro curvo de palha da costa adornado com búzios. Símbolo da ancestralidade, da sabedoria anciã e do equilíbrio entre a vida e a morte.",
+ f:[['Dia','Sábado'],['Cor','Roxo e lilás'],['Regência','Sabedoria e luto'],['Sincretismo','Sant\'Ana']],
+ p:'Reze a Nanã em momentos de <b>luto, encerramento de ciclos e questões de família e ancestralidade</b>. Ela é a avó de todos, a paciência e a sabedoria do tempo.',
+ t:[['Saudação','Saluba Nanã, minha Avó,\nsenhora da lama que gera a vida,\nmais velha entre as mais velhas.'],
+    ['Gratidão','Agradeço aos que vieram antes de mim\ne cujo sangue me trouxe até aqui.'],
+    ['Pedido','Dai-me a vossa paciência, minha Avó.\nAjudai-me a aceitar o que não posso mudar,\na despedir sem amargura\ne a enxergar sabedoria no que já passou.'],
+    ['Firmeza','O tempo é vosso e eu descanso nele.\nSaluba Nanã. Axé.']],
+ fi:'Vela lilás no sábado, sem objetos de metal na oferenda: a tradição pede barro ou madeira. Bom momento para lembrar dos seus antepassados pelo nome.'},
+
+{b:1,n:'Oxumaré',s:'O arco-íris que renova',c:'#2E9B92',e:'serpente',
+ g:'Arroboboi!',gs:'"Senhor das águas supremas!" (termo de origem Jeje) — louvor ao Orixá do arco-íris, que liga a terra ao céu.',
+ sim:"A <b>Serpente</b> e o <b>arco-íris</b>. Símbolo do movimento, dos ciclos, da renovação e da ligação entre a terra e o céu.",
+ f:[['Dia','Terça-feira'],['Cor','Verde e amarelo'],['Regência','Ciclos e renovação'],['Sincretismo','São Bartolomeu']],
+ p:'Reze a Oxumaré quando precisar de <b>renovação, mudança de fase e movimento no que está parado</b>. Ele ensina que depois da chuva sempre vem a cor.',
+ t:[['Saudação','Arroboboi, meu Pai Oxumaré,\nsenhor do arco-íris,\nque liga a terra ao céu e renova todas as coisas.'],
+    ['Gratidão','Agradeço todo ciclo que se encerrou\ne todo começo que veio depois.'],
+    ['Pedido','Movimentai a minha vida, meu Pai.\nTirai-me da parada em que me encontro,\nrenovai a minha esperança\ne mostrai-me que depois da chuva vem a cor.'],
+    ['Firmeza','Tudo se transforma, nada se perde.\nArroboboi. Axé.']],
+ fi:'Vela verde e amarela. Bom firmar depois da chuva ou ao ver um arco-íris. Frutas frescas como oferenda.'},
+
+{b:1,n:'Ibejis',s:'Os sagrados gêmeos',c:'#D46A8E',e:'duplo',
+ g:'Oni Beijada!',gs:'Saudação ao povo das crianças, os gêmeos sagrados. Alegria que, diz a tradição, "desmancha feitiço".',
+ sim:"Os <b>bonecos gêmeos</b> (Ibeji) e as cabaças. Símbolo da dualidade sagrada, da infância, da inocência e da alegria que renova a vida.",
+ f:[['Dia','Domingo'],['Cor','Rosa e azul'],['Regência','Alegria e infância'],['Sincretismo','Cosme e Damião']],
+ p:'Reze aos Ibejis por <b>causas travadas, alegria de volta e proteção das crianças</b>. Onde há a leveza deles, o peso não se sustenta.',
+ t:[['Saudação','Oni Beijada, salve os Ibejis,\nsalve o povo das crianças,\ndonos do riso que desmancha feitiço.'],
+    ['Gratidão','Agradeço as pequenas alegrias\nque me seguraram nos dias difíceis.'],
+    ['Pedido','Brincai na minha vida, meus Erês.\nDesatai o que está travado,\ntrazei leveza ao meu peito pesado\ne protegei todas as crianças desta casa e do mundo.'],
+    ['Firmeza','Com o coração de criança, eu peço e agradeço.\nSalve os Ibejis. Axé.']],
+ fi:'Vela rosa e azul no domingo, com doces e guaraná. Costume tradicional: distribuir doces às crianças no dia 27 de setembro.'},
+
+{b:1,n:'Exu Guardião',s:'O senhor da encruzilhada',c:'#A83232',e:'tridente',
+ g:'Laroyê Exu!',gs:'"Salve o mensageiro!" (Laroyê = "olá / eu te saúdo"). O guardião que leva e traz o pedido. Não confundir com o diabo cristão.',
+ sim:"O <b>Tridente</b>: símbolo do guardião das encruzilhadas, da abertura de caminhos e da força que trabalha na Lei, a serviço dos Orixás.",
+ f:[['Dia','Segunda-feira'],['Cor','Preto e vermelho'],['Regência','Proteção e caminhos'],['Sincretismo','Santo Antônio']],
+ p:'Reze ao Exu Guardião por <b>proteção da casa, abertura de caminhos e defesa contra o que vem de fora</b>. Na Umbanda ele é servidor dos Orixás e guardião da Lei.',
+ t:[['Saudação','Laroyê Exu,\nguardião da porteira, senhor das encruzilhadas,\nmensageiro que leva e traz o meu pedido.'],
+    ['Gratidão','Agradeço a guarda que fizestes na minha porta\nem noites que eu nem soube que estava em risco.'],
+    ['Pedido','Guardai a minha casa e a minha família.\nAbri o caminho que me pertence\ne fechai o que só me traria perda.\nQue os olhos ruins não me alcancem.'],
+    ['Firmeza','Exu na frente, ninguém por trás.\nLaroyê. Axé.']],
+ fi:'Vela preta e vermelha na segunda-feira, perto da porta de entrada. Importante: na Umbanda, Exu é servidor dos Orixás e guardião da Lei, sem qualquer relação com o diabo cristão.'},
+
+/* ---------- BLOCO 2 · GUIAS E LINHAS ---------- */
+{b:2,n:'Caboclos',s:'A linha das matas',c:'#2E9558',e:'pena',
+ g:'Okê Caboclo!',gs:'Brado de força aos espíritos guerreiros das matas, que trabalham na linha de Oxóssi e de Ogum.',
+ f:[['Linha','Oxóssi e Ogum'],['Cor','Verde e vermelho'],['Trabalho','Firmeza e cura']],
+ p:'Chame os Caboclos para <b>descarrego, firmeza, cura pelas ervas e coragem</b> de encarar a verdade. Eles respondem à sinceridade, não à formalidade.',
+ t:[['Saudação','Okê Caboclo,\nsalve a flecha, salve a mata,\nsalve os espíritos guerreiros desta terra.'],
+    ['Gratidão','Agradeço a firmeza que recebi\nsem precisar pedir com palavras bonitas.'],
+    ['Pedido','Descarregai o meu corpo, meu Caboclo.\nTirai de mim o que carrego e não é meu,\ndai-me o olhar de quem enxerga longe\ne a coragem de quem não foge da luta.'],
+    ['Firmeza','Na força da mata eu me firmo.\nOkê Caboclo. Axé.']],
+ fi:'Vela verde com um punhado de ervas frescas (alecrim, guiné ou espada-de-são-jorge) num copo de água.'},
+
+{b:2,n:'Pretos-Velhos',s:'A linha da ancestralidade',c:'#5B5668',e:'cachimbo',
+ g:'Adorei as Almas!',gs:'Saudação de respeito aos anciãos, memória da ancestralidade negra que rezam por nós.',
+ f:[['Linha','Yorimá'],['Cor','Preto e branco'],['Trabalho','Conselho e conforto']],
+ p:'Chame os Pretos-Velhos por <b>conforto na dor, conselho de família, paciência e perdão</b>. Sente com eles: não têm pressa, e é dessa raiz negra que a Umbanda nasce.',
+ t:[['Saudação','Adorei as Almas,\nsalve Vovó, salve Vovô,\nsalve os pretos-velhos que rezam por nós.'],
+    ['Gratidão','Agradeço o consolo que me foi dado\nquando eu só sabia chorar.'],
+    ['Pedido','Sentai comigo, meu Vovô, minha Vovó.\nDai-me paciência para esperar,\nhumildade para reconhecer meu erro\ne o perdão que eu ainda não consegui dar.'],
+    ['Firmeza','Com fé em Zambi e no vosso rosário.\nAdorei as Almas. Axé.']],
+ fi:'Vela branca ou preta, com um copo d\'água e, se puder, café sem açúcar. Reze devagar, sentado.',
+ fo:'Os Pretos-Velhos são a memória da ancestralidade negra brasileira. A Umbanda nasce dessa raiz e do sofrimento que ela atravessou.'},
+
+{b:2,n:'Crianças e Erês',s:'A linha da alegria',c:'#D46A8E',e:'pirulito',
+ g:'Erê!',gs:'Chamado ao povo miúdo, as crianças de Aruanda, cuja alegria não pede licença.',
+ f:[['Linha','Yori'],['Cor','Rosa e azul'],['Trabalho','Leveza e alegria']],
+ p:'Chame as Crianças para <b>desmanchar o peso, trazer alegria de volta e destravar causas paradas</b>. A única exigência é rezar de coração leve.',
+ t:[['Saudação','Erê, salve o povo miúdo,\nsalve a alegria que não pede licença,\nsalve as crianças de Aruanda.'],
+    ['Gratidão','Agradeço todo riso que ainda me escapa\nno meio dos dias sérios demais.'],
+    ['Pedido','Vinde brincar na minha vida.\nDesmanchai este peso do meu peito,\ntrazei de volta a vontade de rir\ne guardai as crianças que eu amo.'],
+    ['Firmeza','Quem tem Erê por perto não anda triste.\nSalve as Crianças. Axé.']],
+ fi:'Vela rosa ou azul-clara com um docinho ao lado. Reze com o coração leve.'},
+
+{b:2,n:'Exus e Pombagiras',s:'A linha da esquerda',c:'#A83232',e:'tridente',
+ g:'Laroyê! Salve a Pombagira!',gs:'Saudação aos guardiões que trabalham na Lei, vigiando onde ninguém quer olhar.',
+ f:[['Linha','Guardiões'],['Cor','Preto e vermelho'],['Trabalho','Proteção e defesa']],
+ p:'Chame os Exus e Pombagiras por <b>proteção pessoal, questões práticas, autoestima e defesa</b> contra demandas. Sempre dentro da Lei: pedir o mal volta contra quem pede.',
+ t:[['Saudação','Laroyê Exu, salve a Pombagira,\nsalve os guardiões que trabalham na Lei,\nque vigiam onde ninguém quer olhar.'],
+    ['Gratidão','Agradeço a proteção que veio de onde\neu nem imaginava que viria.'],
+    ['Pedido','Guardai os meus caminhos e a minha porta.\nDesmanchai o que fizeram contra mim,\ndai-me firmeza para não me humilhar\ne devolvei-me o respeito por mim mesmo.'],
+    ['Firmeza','Trabalho feito com respeito é trabalho de luz.\nLaroyê. Axé.']],
+ fi:'Vela preta e vermelha, na segunda ou sexta à noite, longe do altar dos Orixás. Peça sempre dentro da Lei.'},
+
+{b:2,n:'Boiadeiros',s:'O povo do sertão',c:'#B07A38',e:'chapeu',
+ g:'Jetruá Boiadeiro!',gs:'Também "Ê boi!" — saudação ao vaqueiro do sertão, que toca a boiada e toca a demanda para longe.',
+ f:[['Linha','Ligados a Ogum'],['Cor','Marrom e caramelo'],['Trabalho','Força e limpeza']],
+ p:'Chame os Boiadeiros para <b>tocar demandas para longe, ter força no trabalho pesado</b> e a coragem simples de quem não larga a rédea.',
+ t:[['Saudação','Jetruá, meu Boiadeiro! Ê boi!\nSalve o vaqueiro do sertão,\nque toca a boiada e toca a demanda.'],
+    ['Gratidão','Agradeço a estrada que já andei\ne o couro grosso que a vida me deu.'],
+    ['Pedido','Tocai para longe o que me persegue.\nDai-me o passo firme de quem trabalha,\na simplicidade de quem não se enche de orgulho\ne a força de quem não larga a rédea.'],
+    ['Firmeza','Toca, boiada, que o caminho é meu.\nJetruá. Axé.']],
+ fi:'Vela marrom ou caramelo. Bom firmar antes de um dia pesado de trabalho ou depois de um período de perturbação.'},
+
+{b:2,n:'Baianos',s:'O povo da Bahia',c:'#C0721A',e:'chama',
+ g:'É da Bahia!',gs:'Saudação alegre ao povo nordestino, que resolve rindo o que os outros complicam.',
+ f:[['Padroeiro','Sr. do Bonfim'],['Cor','Amarelo e verde'],['Trabalho','Desatar problemas']],
+ p:'Chame os Baianos para <b>desatar situações complicadas e achar jeito onde parece não ter</b>, com fé teimosa e alegria mesmo diante do não.',
+ t:[['Saudação','É da Bahia, meu Baiano,\nsalve o povo do Bonfim,\nsalve quem resolve rindo o que os outros complicam.'],
+    ['Gratidão','Agradeço as saídas que apareceram\nquando eu já tinha desistido de procurar.'],
+    ['Pedido','Desatai o nó que eu não consigo desatar.\nDai-me jeito onde parece não ter,\nfé teimosa quando tudo diz não\ne alegria para não perder a esperança.'],
+    ['Firmeza','Com fé no Senhor do Bonfim.\nÉ da Bahia. Axé.']],
+ fi:'Vela amarela, com uma fitinha do Bonfim se tiver. Dia 2 de fevereiro é data forte para essa linha.'},
+
+{b:2,n:'Marinheiros',s:'O povo do mar',c:'#3C7FCB',e:'ancora',
+ g:'Trunfê Marinheiro!',gs:'Saudação ao povo das ondas, que sabe se equilibrar no que balança.',
+ f:[['Linha','Ligados a Iemanjá'],['Cor','Azul e branco'],['Trabalho','Equilíbrio']],
+ p:'Chame os Marinheiros por <b>equilíbrio nas fases instáveis, alegria após a tristeza e desapego</b>. Barco que balança não é barco que afunda.',
+ t:[['Saudação','Trunfê Marinheiro,\nsalve o povo das ondas,\nque sabe se equilibrar no que balança.'],
+    ['Gratidão','Agradeço por ter atravessado tempestades\nque eu jurei que iam me afundar.'],
+    ['Pedido','Ensinai-me a me equilibrar, marinheiros.\nQue eu não me desespere quando o chão balançar,\nque eu solte o que já partiu\ne encontre alegria depois da travessia.'],
+    ['Firmeza','Barco que balança não é barco que afunda.\nTrunfê. Axé.']],
+ fi:'Vela branca ou azul, com um copo de água. Bom firmar em momentos de instabilidade emocional ou mudança de vida.'},
+
+{b:2,n:'Ciganos',s:'O povo do Oriente',c:'#BC466E',e:'roda',
+ g:'Optcha!',gs:'Saudação ao povo cigano, da roda que gira e da estrada que nunca acaba.',
+ f:[['Linha','Do Oriente'],['Cor','Cores vivas'],['Trabalho','Liberdade e sorte']],
+ p:'Chame os Ciganos por <b>liberdade, prosperidade no trabalho, sorte e clareza sobre o futuro</b>. Essa linha gosta de alegria e de música.',
+ t:[['Saudação','Optcha, salve o povo cigano,\nsalve a roda que gira e não para,\nsalve a estrada que nunca acaba.'],
+    ['Gratidão','Agradeço a liberdade que ainda tenho\ne cada porta que a estrada me abriu.'],
+    ['Pedido','Girai a roda a meu favor.\nTrazei prosperidade ao meu trabalho,\nsorte no que empreendo\ne livrai-me de tudo o que me quer preso.'],
+    ['Firmeza','A roda gira e a vida segue.\nOptcha. Axé.']],
+ fi:'Vela colorida, com moedas, uma flor e algo dourado. Reze com música, se quiser.'},
+
+/* ---------- BLOCO 3 · POR FINALIDADE ---------- */
+{b:3,n:'Proteção ao acordar',s:'Prece da manhã',c:'#C7841E',e:'estrela',
+ g:'Saravá!',gs:'"Salve! / Que haja saúde e força" — bênção geral de abertura, dita todo dia ao começar.',
+ f:[['Momento','Ao acordar'],['Vela','Branca'],['Firma','Todo dia']],
+ p:'Reze <b>toda manhã, antes de sair de casa</b>, firmando a proteção dos Orixás e guias para o dia que começa.',
+ t:[['Saudação','Salve Olorum, salve Zambi,\nsalve meus Orixás e meus guias de luz.\nEste dia começa com vocês.'],
+    ['Gratidão','Agradeço por ter acordado,\npor este corpo e por mais uma chance.'],
+    ['Pedido','Cobri-me de proteção hoje.\nGuardai meu corpo, minha mente e minha palavra.\nQue eu não faça mal a ninguém\ne que mal nenhum me alcance.'],
+    ['Firmeza','Sigo o dia amparado.\nSaravá. Axé.']],
+ fi:'Reze ao acordar, antes de olhar o celular. Mantenha um copo de água limpa no quarto e troque a água toda manhã.'},
+
+{b:3,n:'Abertura de caminhos',s:'Quando tudo está travado',c:'#B23A3A',e:'porta',
+ g:'Laroyê! Ogunhê!',gs:'Chamado conjunto a Exu e Ogum, os que abrem o que está fechado nas encruzilhadas e estradas.',
+ f:[['Momento','Segunda ou terça'],['Vela','Vermelha e preta'],['Firma','Na porta']],
+ p:'Reze quando <b>nada anda</b>: emprego que não vem, processo parado, portas que se fecham uma atrás da outra.',
+ t:[['Saudação','Laroyê Exu, Ogunhê meu Pai Ogum,\nsenhores das encruzilhadas e das estradas,\nvós que abris o que está fechado.'],
+    ['Gratidão','Agradeço as portas que já se abriram\ne também as que se fecharam para me proteger.'],
+    ['Pedido','Abri os meus caminhos.\nTirai as pedras que não são minhas de carregar,\ndesmanchai o que travaram contra mim\ne mostrai-me a porta certa.'],
+    ['Firmeza','Onde há fé e trabalho, o caminho se abre.\nLaroyê. Ogunhê. Axé.']],
+ fi:'Vela vermelha e preta perto da porta de entrada, na segunda ou terça. Depois de rezar, faça a sua parte: caminho aberto ainda precisa ser andado.'},
+
+{b:3,n:'Prosperidade e trabalho',s:'Fartura com honestidade',c:'#C08A1E',e:'moeda',
+ g:'Okê Arô! Ora yê yê ô!',gs:'Louvor a Oxóssi (fartura) e Oxum (ouro), os que trazem sustento e prosperidade à mesa.',
+ f:[['Momento','Quinta ou sábado'],['Vela','Verde e dourada'],['Firma','Na cozinha']],
+ p:'Reze por <b>sustento, estabilidade financeira e crescimento no trabalho</b>, sempre com dignidade e sabendo repartir.',
+ t:[['Saudação','Okê Arô, meu Pai Oxóssi,\nOra yê yê ô, minha Mãe Oxum,\nsenhores da fartura e do ouro.'],
+    ['Gratidão','Agradeço o que já tenho,\nporque muita gente tem menos e agradece igual.'],
+    ['Pedido','Trazei sustento à minha casa.\nAbençoai o meu trabalho,\nque eu ganhe com dignidade,\nque não falte o pão e que eu saiba repartir.'],
+    ['Firmeza','A fartura que vem com paz é a que fica.\nAxé.']],
+ fi:'Vela verde ou dourada com frutas e um pouco de mel. Deixe um punhado de grãos (milho, arroz ou feijão) num pote na cozinha como firmeza de fartura.'},
+
+{b:3,n:'Amor e harmonia no lar',s:'Paz entre quem convive',c:'#D46A8E',e:'coracao',
+ g:'Ora yê yê ô!',gs:'Louvor a Oxum, a doçura que acalma o que a raiva endureceu. Prece de harmonia, jamais de domínio.',
+ f:[['Momento','Sábado'],['Vela','Rosa e amarela'],['Firma','Com mel']],
+ p:'Reze por <b>harmonia no casamento e na família, reconciliação e cura de brigas</b>. Não é oração de amarração: pede-se harmonia, nunca posse.',
+ t:[['Saudação','Ora yê yê ô, minha Mãe Oxum,\nsenhora da doçura,\nque acalma o que a raiva endureceu.'],
+    ['Gratidão','Agradeço as pessoas que a vida colocou comigo,\nmesmo as que me desafiam.'],
+    ['Pedido','Trazei paz para dentro da minha casa.\nAdoçai as palavras que trocamos,\ncurai a mágoa que ficou\ne que o amor entre nós seja livre, nunca prisão.'],
+    ['Firmeza','Peço harmonia, não domínio.\nOra yê yê ô. Axé.']],
+ fi:'Vela rosa ou amarela no sábado, com mel e flores. A Umbanda de fundamento não trabalha para dominar a vontade de ninguém.'},
+
+{b:3,n:'Saúde e cura',s:'Para o corpo e para a alma',c:'#6F6484',e:'agua',
+ g:'Atotô!',gs:'"Peço quietude" a Obaluaiê, senhor da cura, invocado junto a Oxalá pela saúde e pela paz.',
+ f:[['Momento','Segunda-feira'],['Vela','Branca'],['Firma','Com água']],
+ p:'Reze por <b>recuperação, alívio da angústia e apoio em tratamento</b>, para você ou por alguém que está doente.',
+ t:[['Saudação','Atotô, meu Pai Obaluaiê,\nEpa Babá, meu Pai Oxalá,\nsenhores da cura e da paz.'],
+    ['Gratidão','Agradeço cada dia em que meu corpo respondeu\ne cada noite em que consegui dormir.'],
+    ['Pedido','Ponde a mão sobre mim e sobre quem sofre.\nAliviai a dor, fortalecei o corpo,\nabençoai as mãos de quem me trata\ne dai-me paciência para o tempo da cura.'],
+    ['Firmeza','Confio no cuidado que vem de cima e no daqui.\nAtotô. Axé.']],
+ fi:'Vela branca com um copo de água limpa. Troque a água diariamente durante o período.',
+ fo:'Esta prece acompanha o tratamento, nunca o substitui. Siga a orientação do seu médico e não interrompa medicação por conta própria.'},
+
+{b:3,n:'Justiça',s:'Quando você foi injustiçado',c:'#9C5222',e:'balanca',
+ g:'Kaô Kabecilê!',gs:'Louvor a Xangô, o juiz supremo, cuja balança ninguém desequilibra. Para causas que pedem verdade.',
+ f:[['Momento','Quarta-feira'],['Vela','Marrom'],['Firma','Sobre pedra']],
+ p:'Reze em <b>processos judiciais, acusação injusta e conflitos</b> em que você precisa que a verdade venha à luz.',
+ t:[['Saudação','Kaô Kabecilê, meu Pai Xangô,\nsenhor da justiça,\ndono da balança que ninguém desequilibra.'],
+    ['Gratidão','Agradeço por não estar sozinho nesta causa.'],
+    ['Pedido','Olhai a minha situação, meu Pai.\nQue a verdade venha à luz,\nque quem julga julgue com clareza\ne que eu aceite o resultado justo, seja ele qual for.'],
+    ['Firmeza','A justiça de Xangô não falha, só demora.\nKaô Kabecilê. Axé.']],
+ fi:'Vela marrom na quarta, sobre uma pedra. Escreva a situação num papel e coloque embaixo da pedra até a resolução.'},
+
+{b:3,n:'Limpeza espiritual',s:'Descarrego e defesa',c:'#2E9558',e:'folha',
+ g:'Okê Caboclo!',gs:'Chamado aos Caboclos e às ervas que limpam, para tirar o que pesa e não é seu.',
+ f:[['Momento','Terça ou sexta'],['Vela','Branca e verde'],['Firma','Com banho']],
+ p:'Reze quando se sentir <b>pesado, com energia ruim, cansaço sem motivo</b> ou o ambiente carregado. Descarrego para o corpo e para a casa.',
+ t:[['Saudação','Salve os Caboclos, salve os guias de luz,\nsalve as ervas que limpam,\nsalve a água que leva embora.'],
+    ['Gratidão','Agradeço a proteção que me acompanha\nmesmo quando eu não percebo.'],
+    ['Pedido','Limpai o meu corpo e a minha casa.\nTirai de mim o que não é meu:\no cansaço alheio, a inveja, o peso que grudou.\nQue tudo volte à terra e se transforme em luz.'],
+    ['Firmeza','Corpo limpo, casa limpa, caminho limpo.\nSaravá. Axé.']],
+ fi:'Banho de descarrego: sal grosso apenas do pescoço para baixo, seguido de ervas (arruda, guiné ou espada-de-são-jorge) maceradas em água. Depois, um banho de alecrim ou alfazema para energizar. Defume a casa em X pelos cantos, sempre em oração.',
+ fo:'Faça teste de alergia antes de qualquer banho de ervas. Nunca use ervas desconhecidas na pele nem ingira preparados.'},
+
+{b:3,n:'Gratidão',s:'A prece que abre todas as outras',c:'#9A8F6B',e:'maos',
+ g:'Axé!',gs:'"Força / energia sagrada que realiza" — palavra que sela a prece e mantém o caminho aberto.',
+ f:[['Momento','Qualquer dia'],['Vela','Branca'],['Firma','Sem pedir nada']],
+ p:'Reze quando <b>não há nada a pedir, só a agradecer</b>. A tradição ensina que quem agradece nos dias bons mantém o caminho aberto.',
+ t:[['Saudação','Salve Olorum, salve Zambi,\nsalve todos os Orixás e todos os guias.\nHoje eu não venho pedir.'],
+    ['Gratidão','Agradeço a vida, a saúde, o teto e o alimento.\nAgradeço quem me ama e quem me ensinou doendo.\nAgradeço o que recebi e o que me foi poupado\nsem que eu jamais soubesse.'],
+    ['Pedido','Se algo eu peço, é só isto:\nque eu não me esqueça de agradecer\nnos dias em que tudo estiver bem.'],
+    ['Firmeza','De coração cheio, eu me curvo.\nAxé.']],
+ fi:'Vela branca, sem nenhum pedido junto. Só gratidão.'},
+
+{b:3,n:'Paz interior',s:'Para a ansiedade e o medo',c:'#3C7FCB',e:'lua',
+ g:'Epa Babá! Odoyá!',gs:'Chamado a Oxalá (a paz) e a Iemanjá (as águas que acalmam), para aquietar o pensamento.',
+ f:[['Momento','À noite'],['Vela','Branca e azul'],['Firma','Respirando']],
+ p:'Reze em <b>noites de insônia, crises de ansiedade e pensamento acelerado</b>, para entregar o que não se resolve agora.',
+ t:[['Saudação','Epa Babá, meu Pai Oxalá,\nOdoyá, minha Mãe Iemanjá,\nsenhores da calma e das águas.'],
+    ['Gratidão','Agradeço por este dia ter chegado ao fim\ne por eu ter aguentado até aqui.'],
+    ['Pedido','Aquietai o meu pensamento.\nTirai o medo que inventa o que não aconteceu,\nafrouxai o aperto do meu peito\ne dai-me uma noite de descanso.'],
+    ['Firmeza','Entrego o que não posso resolver agora.\nEpa Babá. Odoyá. Axé.']],
+ fi:'Vela branca ou azul-clara à noite, com um copo de água na cabeceira. Respire fundo três vezes antes de começar e leia devagar, em voz baixa.',
+ fo:'Se a ansiedade for constante e atrapalhar sua vida, procure também um profissional de saúde mental. Fé e tratamento caminham juntos.'},
+
+{b:3,n:'Prece de firmeza',s:'Encerramento do dia',c:'#C7841E',e:'sino',
+ g:'Axé!',gs:'A palavra que firma e sela: tudo o que foi pedido sobe limpo e se encerra em gratidão.',
+ f:[['Momento','Antes de dormir'],['Vela','Branca'],['Firma','De pé']],
+ p:'Reze <b>ao final de qualquer trabalho deste guia</b>. Ela fecha o dia e sela todas as orações feitas, no bem e na Lei.',
+ t:[['Saudação','Salve Olorum, salve os Orixás,\nsalve os guias que trabalharam comigo hoje.'],
+    ['Gratidão','Agradeço tudo o que este dia me trouxe:\no que foi bom e também o que me ensinou.'],
+    ['Pedido','Firmo aqui tudo o que pedi, no bem e na Lei.\nQue meus pedidos subam limpos\ne que nada do que eu pedi\nfaça mal a nenhuma criatura.'],
+    ['Firmeza','Está firmado. Está entregue. Está agradecido.\nAxé.']],
+ fi:'Rezada de pé, diante da vela, ao final de qualquer prece. Apague a vela por abafamento, nunca soprando.'}
+];
+
+const BLOCOS={1:{t:'Os Orixás',s:'12 preces'},2:{t:'Guias e Linhas',s:'8 preces'},3:{t:'Por finalidade',s:'10 preces'}};
+
+/* ============ ESTADO + PERSISTÊNCIA ============ */
+let atual=null;
+const KEY='pontos_oxala_lidas';
+let lidas=new Set();
+try{const raw=localStorage.getItem(KEY);if(raw)lidas=new Set(JSON.parse(raw));}catch(e){}
+function salva(){try{localStorage.setItem(KEY,JSON.stringify([...lidas]));}catch(e){}}
+
+const $lista=document.getElementById('lista');
+const $palco=document.getElementById('palco');
+const $busca=document.getElementById('busca');
+
+/* ============ LISTA ============ */
+function desenhaLista(filtro=''){
+  const f=filtro.trim().toLowerCase();
+  let html='';
+  [1,2,3].forEach(b=>{
+    const itens=D.map((o,i)=>({o,i})).filter(x=>x.o.b===b)
+      .filter(x=>!f||(x.o.n+' '+x.o.s+' '+x.o.p+' '+x.o.g).toLowerCase().includes(f));
+    if(!itens.length)return;
+    html+=`<div class="bloco-tit">${BLOCOS[b].t} <b>${BLOCOS[b].s}</b></div>`;
+    itens.forEach(x=>{
+      html+=`<button class="item ${atual===x.i?'on':''} ${lidas.has(x.i)?'marcada':''}" style="--pt:${x.o.c}" data-i="${x.i}">
+        <span class="n">${String(x.i+1).padStart(2,'0')}</span>
+        <span class="pt"></span>
+        <span class="txt">${x.o.n}<small>${x.o.s}</small></span>
+        <span class="lida">✦</span>
+      </button>`;
+    });
+  });
+  if(!html)html='<div class="bloco-tit">Nada encontrado</div>';
+  $lista.innerHTML=html;
+  $lista.querySelectorAll('.item').forEach(b=>b.onclick=()=>abre(+b.dataset.i));
+}
+
+/* ============ CAPA ============ */
+function capa(){
+  document.body.classList.remove('vela');
+  $palco.innerHTML=`
+  <div class="capa">
+    <div class="selo">Área do aluno · Acesso vitalício</div>
+    <h2>Trinta preces para quem quer rezar <em>com fundamento.</em></h2>
+    <p class="intro">Cada oração segue a estrutura tradicional da prece umbandista — saudação, gratidão, pedido e firmeza — com a saudação de cada Orixá, o seu significado, o dia, a cor e o modo de firmar. Escolha uma e comece por onde o coração pedir.</p>
+    <div class="caminhos">
+      <div class="caminho"><div class="k">12</div><div class="v">Orixás, de Oxalá a Exu Guardião</div></div>
+      <div class="caminho"><div class="k">08</div><div class="v">Linhas de guias, de Caboclos a Ciganos</div></div>
+      <div class="caminho"><div class="k">10</div><div class="v">Preces por finalidade e por momento</div></div>
+    </div>
+    <button class="cta-inicio" id="ctaInicio">Começar a rezar →</button>
+    <p class="aviso">A Umbanda é religião brasileira de matriz africana e indígena, nascida da resistência do povo negro. Este material é devocional: não substitui o atendimento em terreiro, a orientação de um pai ou mãe de santo, nem tratamento médico ou psicológico. Cada casa tem seu fundamento — adapte ao da sua.</p>
+  </div>`;
+  document.getElementById('ctaInicio').onclick=()=>abre(0);
+}
+
+/* ============ ORAÇÃO ============ */
+function abre(i){
+  atual=i;
+  const o=D[i];
+  document.body.classList.remove('vela');
+  document.body.classList.add('lendo');
+  const prox=(i+1)%D.length;
+  $palco.innerHTML=`
+  <article class="oracao" style="--accent:${o.c}">
+    <button class="voltar" id="btnVoltar">← Todas as orações</button>
+    <div class="topo">
+      <div class="emblema"><svg viewBox="0 0 34 34">${E[o.e]}</svg></div>
+      <div class="cab">
+        <div class="num">Oração ${String(i+1).padStart(2,'0')} · ${BLOCOS[o.b].t}</div>
+        <h3>${o.n}</h3>
+        <div class="sub">${o.s}</div>
+      </div>
+    </div>
+
+    <div class="saud-box">
+      <div class="grito">${o.g}</div>
+      <div class="sig"><b>O que significa</b>${o.gs}</div>
+    </div>
+
+    ${o.sim?`<div class="simbolo">
+      <div class="simbolo-icone"><svg viewBox="0 0 34 34">${E[o.e]}</svg></div>
+      <div class="simbolo-txt"><b>O símbolo</b>${o.sim}</div>
+    </div>`:''}
+
+    <div class="fichas">
+      ${o.f.map(([k,v])=>`<span class="ficha"><b>${k}</b>${v}</span>`).join('')}
+    </div>
+
+    <div class="paraque">${o.p}</div>
+
+    <div class="prece">
+      <div class="marca"></div>
+      ${o.t.map(([et,v])=>`<div><span class="etapa">${et}</span><div class="verso ${et==='Saudação'?'saud':''}">${v}</div></div>`).join('')}
+    </div>
+
+    <div class="firmar">
+      <h4>Como firmar esta oração</h4>
+      <p>${o.fi}</p>
+      ${o.fo?`<p class="fonte">${o.fo}</p>`:''}
+    </div>
+
+    <div class="acoes">
+      <button class="btn" id="btnVela">🕯️ Modo vela</button>
+      <button class="btn ${lidas.has(i)?'ativo':''}" id="btnLida">${lidas.has(i)?'✦ Rezada':'Marcar como rezada'}</button>
+      <button class="btn prox" id="btnProx">Próxima oração →</button>
+    </div>
+
+    <div class="rodape">Pontos de Oxalá · 30 Orações Umbandistas. Material devocional. Não substitui o atendimento em terreiro, a orientação de um pai ou mãe de santo, nem tratamento médico. A Umbanda não é uniforme: cores, datas e fundamentos variam entre as casas.</div>
+  </article>`;
+
+  const bv=document.getElementById('btnVoltar');if(bv)bv.onclick=voltar;
+  document.getElementById('btnVela').onclick=toggleVela;
+  document.getElementById('btnLida').onclick=e=>toggleLida(i,e.target);
+  document.getElementById('btnProx').onclick=()=>abre(prox);
+
+  // barra inferior mobile
+  document.getElementById('bVela').onclick=toggleVela;
+  document.getElementById('bProx').onclick=()=>abre(prox);
+
+  window.scrollTo(0,0);
+  if($palco.scrollTop!==undefined)$palco.scrollTop=0;
+  desenhaLista($busca.value);
+}
+
+function toggleVela(){
+  const on=document.body.classList.toggle('vela');
+  document.querySelectorAll('#btnVela,#bVela').forEach(b=>{
+    b.textContent=on?'✕ Sair do modo vela':'🕯️ Modo vela';
+    b.classList.toggle('ativo',on);
+  });
+}
+function toggleLida(i,el){
+  if(lidas.has(i)){lidas.delete(i);}else{lidas.add(i);}
+  salva();
+  const on=lidas.has(i);
+  el.classList.toggle('ativo',on);
+  el.textContent=on?'✦ Rezada':'Marcar como rezada';
+  desenhaLista($busca.value);
+}
+function voltar(){
+  document.body.classList.remove('lendo','vela');
+  atual=null;
+  desenhaLista($busca.value);
+  window.scrollTo(0,0);
+}
+
+/* ============ EVENTOS ============ */
+$busca.addEventListener('input',e=>desenhaLista(e.target.value));
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(document.body.classList.contains('vela'))toggleVela();
+    else if(window.innerWidth<900)voltar();
+  }
+  if(atual!==null&&!document.activeElement.matches('input')){
+    if(e.key==='ArrowRight')abre((atual+1)%D.length);
+    if(e.key==='ArrowLeft')abre((atual-1+D.length)%D.length);
+  }
+});
+
+desenhaLista();
+capa();
+</script>
+</body>
+</html>
